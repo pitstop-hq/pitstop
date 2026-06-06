@@ -1,6 +1,6 @@
 # When Retry-After Gets Lost
 
-## A Genkit Case Study in AI Execution Semantics
+## A Case Study in AI Execution Semantic Degradation
 
 ### Summary
 
@@ -24,7 +24,7 @@ This case is important because it reveals a broader operational invariant:
 Retryability classification and retry timing semantics must propagate together.
 ```
 
-A runtime can know that a request is retryable and still make the wrong operational decision if it loses when the retry should happen.
+A runtime can correctly know that a request is retryable and still make the wrong operational decision if it loses when the retry should happen.
 
 ---
 
@@ -255,6 +255,12 @@ AI runtime reliability requires semantic transport integrity, not merely error h
 
 ---
 
+This is the first in a series of operational propagation findings from the Pitstop corpus: a growing collection of confirmed AI/API execution failures and the propagation paths they expose across real-world systems.
+
+The corpus is public here: [Pitstop corpus](https://github.com/pitstop-hq/pitstop/tree/main/corpus)
+
+---
+
 ## Evidence Boundary
 
 Confirmed:
@@ -286,27 +292,12 @@ Not claimed:
 
 Primary issue:
 
-```text
-https://github.com/genkit-ai/genkit/issues/5270
-```
+## References
 
-Merged fix:
-
-```text
-https://github.com/genkit-ai/genkit/pull/5343
-```
-
-Pitstop receipt:
-
-```text
-https://github.com/SirBrenton/pitstop-truth/blob/main/receipts/2026/05/PT-2026-05-20-github-genkit-ai-genkit-5270-hidden/receipt.json
-```
-
-Supporting corpus PR:
-
-```text
-https://github.com/SirBrenton/pitstop-truth/pull/128
-```
+- Primary issue: [genkit-ai/genkit#5270](https://github.com/genkit-ai/genkit/issues/5270)
+- Merged fix: [genkit-ai/genkit#5343](https://github.com/genkit-ai/genkit/pull/5343)
+- Pitstop receipt: [PT-2026-05-20-github-genkit-ai-genkit-5270-hidden](https://github.com/SirBrenton/pitstop-truth/blob/main/receipts/2026/05/PT-2026-05-20-github-genkit-ai-genkit-5270-hidden/receipt.json)
+- Supporting corpus PR: [SirBrenton/pitstop-truth#128](https://github.com/SirBrenton/pitstop-truth/pull/128)
 
 ---
 
